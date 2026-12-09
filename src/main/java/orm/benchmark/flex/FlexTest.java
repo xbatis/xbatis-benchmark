@@ -24,6 +24,7 @@ import org.apache.ibatis.session.SqlSession;
 import orm.benchmark.TestMethod;
 import orm.benchmark.flex.mapper.FlexSysUserMapper;
 import orm.benchmark.model.SysUser;
+import orm.benchmark.model.table.SysUserTableDef;
 import orm.benchmark.vo.SysUserVo;
 
 import java.io.Serializable;
@@ -43,12 +44,12 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
     @Override
     public Object getById(Serializable id) {
         try (SqlSession sqlSession = getSqlSession()) {
-            TableInfo tableInfo = TableInfoFactory.ofEntityClass(SysUser.class);
+
             return getMapper(sqlSession).selectOneByQuery(QueryWrapper.create()
-                    .select(tableInfo.getDefaultQueryColumn())
-                    .from(SysUser.class)
-                    .and(SysUser::getId)
-                    .eq(id));
+                    .select(SysUserTableDef.SYS_USER.DEFAULT_COLUMNS)
+                    .from(SysUserTableDef.SYS_USER)
+                    .and(SysUserTableDef.SYS_USER.ID.eq(id))
+                    );
         }
 //        TableInfo tableInfo = TableInfoFactory.ofEntityClass(SysUser.class);
 //        return QueryWrapper.create()
@@ -63,8 +64,8 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
     public Page<SysUser> paging(String username, int page, int size) {
         try (SqlSession sqlSession = getSqlSession()) {
             QueryWrapper qw = new QueryWrapper();
-            qw.select(SysUser::getId, SysUser::getUsername);
-            qw.like(SysUser::getUsername, username);
+            qw.select(SysUserTableDef.SYS_USER.ID, SysUserTableDef.SYS_USER.USERNAME);
+            qw.and(SysUserTableDef.SYS_USER.USERNAME.like(username));
             return getMapper(sqlSession).paginate(Page.of(page, size), qw);
         }
     }
@@ -73,7 +74,7 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
     public Object count(String username) {
         try (SqlSession sqlSession = getSqlSession()) {
             QueryWrapper qw = new QueryWrapper();
-            qw.eq(SysUser::getUsername, username);
+            qw.select(SysUserTableDef.SYS_USER.ID, SysUserTableDef.SYS_USER.USERNAME);
             return getMapper(sqlSession).selectCountByQuery(qw);
         }
     }
@@ -82,9 +83,7 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
     public List list() {
         try (SqlSession sqlSession = getSqlSession()) {
             QueryWrapper qw = new QueryWrapper();
-            qw.select(SysUser::getId, SysUser::getUsername, SysUser::getNickname, SysUser::getEmail, SysUser::getCreateTime
-                    , SysUser::getCode1, SysUser::getCode2, SysUser::getCode3, SysUser::getCode4, SysUser::getCode5, SysUser::getCode6
-                    , SysUser::getCode7, SysUser::getCode8, SysUser::getCode9, SysUser::getCode10, SysUser::getCode11, SysUser::getCode12, SysUser::getCode13);
+            qw.select(SysUserTableDef.SYS_USER.DEFAULT_COLUMNS);
             qw.limit(20);
             return getMapper(sqlSession)
                     .selectListByQuery(qw)
@@ -96,9 +95,7 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
     public List list300() {
         try (SqlSession sqlSession = getSqlSession()) {
             QueryWrapper qw = new QueryWrapper();
-            qw.select(SysUser::getId, SysUser::getUsername, SysUser::getNickname, SysUser::getEmail, SysUser::getCreateTime
-                    , SysUser::getCode1, SysUser::getCode2, SysUser::getCode3, SysUser::getCode4, SysUser::getCode5, SysUser::getCode6
-                    , SysUser::getCode7, SysUser::getCode8, SysUser::getCode9, SysUser::getCode10, SysUser::getCode11, SysUser::getCode12, SysUser::getCode13);
+            qw.select(SysUserTableDef.SYS_USER.DEFAULT_COLUMNS);
             qw.limit(300);
             return getMapper(sqlSession)
                     .selectListByQuery(qw)
@@ -110,13 +107,15 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
     public List join() {
         try (SqlSession sqlSession = getSqlSession()) {
             QueryWrapper qw = new QueryWrapper();
-            qw.select(SysUser::getId, SysUser::getUsername, SysUser::getNickname, SysUser::getEmail, SysUser::getCreateTime
-                    , SysUser::getCode1, SysUser::getCode2, SysUser::getCode3, SysUser::getCode4, SysUser::getCode5, SysUser::getCode6
-                    , SysUser::getCode7, SysUser::getCode8, SysUser::getCode9, SysUser::getCode10, SysUser::getCode11, SysUser::getCode12, SysUser::getCode13);
-            qw.select("t2.username as username2");
-            qw.from(SysUser.class);
-            qw.as("t");
-            qw.join(new QueryTable("sys_user").as("t2")).on("t.id=t2.id");
+            SysUserTableDef t = SysUserTableDef.SYS_USER.as("t");
+            SysUserTableDef t2 = SysUserTableDef.SYS_USER.as("t2");
+
+            qw.select(t.DEFAULT_COLUMNS);
+            qw.select(t2.USERNAME.as("username2"));
+
+            qw.from(t);
+            qw.join(t2).on(t.ID.eq(t2.ID));
+
             qw.limit(20);
             return getMapper(sqlSession)
                     .selectListByQueryAs(qw, SysUserVo.class)

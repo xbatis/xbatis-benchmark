@@ -20,9 +20,9 @@ import java.util.concurrent.TimeUnit;
 
 @BenchmarkMode({Mode.Throughput})
 @State(Scope.Benchmark)
-@Threads(2)
+@Threads(3)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
-@Warmup(iterations = 5, time = 2, timeUnit = TimeUnit.SECONDS)
+@Warmup(iterations = 10, time = 2, timeUnit = TimeUnit.SECONDS)
 @Measurement(iterations = 5, time = 5, timeUnit = TimeUnit.SECONDS)
 @Fork(value = 2)
 public class BaseJmh {

@@ -64,12 +64,6 @@
             <groupId>com.mybatis-flex</groupId>
             <artifactId>mybatis-flex-core</artifactId>
             <version>${mybatis-flex.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>com.mybatis-flex</groupId>
-                    <artifactId>mybatis-flex-processor</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <!--        <dependency>-->
