@@ -41,10 +41,10 @@ public class XbatisJmhTest extends BaseJmh {
         blackhole.consume(test.list());
     }
 
-//    @Benchmark
-//    public void list300(Blackhole blackhole) {
-//        blackhole.consume(test.list300());
-//    }
+    @Benchmark
+    public void list300(Blackhole blackhole) {
+        blackhole.consume(test.list300());
+    }
 
 
     @Benchmark

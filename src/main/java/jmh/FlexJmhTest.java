@@ -41,6 +41,11 @@ public class FlexJmhTest extends BaseJmh {
     }
 
     @Benchmark
+    public void list300(Blackhole blackhole) {
+        blackhole.consume(test.list300());
+    }
+
+    @Benchmark
     public void paging(Blackhole blackhole) {
         blackhole.consume(test.paging("admin", 1, 30));
     }
