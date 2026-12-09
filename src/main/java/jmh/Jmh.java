@@ -133,7 +133,7 @@ public class Jmh {
 
     public static void main(String[] args) throws RunnerException {
         //runTest();
-        //runJmh();
-        runLoopTest(1);
+        runJmh();
+        //runLoopTest(1);
     }
 }
