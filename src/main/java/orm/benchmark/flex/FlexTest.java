@@ -75,6 +75,7 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
         try (SqlSession sqlSession = getSqlSession()) {
             QueryWrapper qw = new QueryWrapper();
             qw.select(SysUserTableDef.SYS_USER.ID, SysUserTableDef.SYS_USER.USERNAME);
+            qw.and(SysUserTableDef.SYS_USER.USERNAME.eq(username));
             return getMapper(sqlSession).selectCountByQuery(qw);
         }
     }
