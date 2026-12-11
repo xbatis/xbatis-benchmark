@@ -33,6 +33,10 @@ public class SysUser {
     @TableField(exist = false)
     @Column(ignore = true)
     private final Long sss = 0L;
+    @TableField(exist = false)
+    @Column(ignore = true)
+    @cn.xbatis.db.annotations.TableField(exists = false)
+    private final transient LocalTime now = LocalTime.now();
     @cn.xbatis.db.annotations.TableId
     @com.baomidou.mybatisplus.annotation.TableId(type = com.baomidou.mybatisplus.annotation.IdType.AUTO)
     @com.mybatisflex.annotation.Id(keyType = com.mybatisflex.annotation.KeyType.Auto)
@@ -59,11 +63,6 @@ public class SysUser {
     @cn.xbatis.db.annotations.TableField("username")
     @Column("username")
     private String xx;
-
-    @TableField(exist = false)
-    @Column(ignore = true)
-    @cn.xbatis.db.annotations.TableField(exists = false)
-    private final transient LocalTime now = LocalTime.now();
 
     public Integer getId() {
         return id;

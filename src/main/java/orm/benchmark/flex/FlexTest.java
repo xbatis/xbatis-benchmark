@@ -16,10 +16,7 @@ package orm.benchmark.flex;
 
 
 import com.mybatisflex.core.paginate.Page;
-import com.mybatisflex.core.query.QueryTable;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.mybatisflex.core.table.TableInfo;
-import com.mybatisflex.core.table.TableInfoFactory;
 import org.apache.ibatis.session.SqlSession;
 import orm.benchmark.TestMethod;
 import orm.benchmark.flex.mapper.FlexSysUserMapper;
@@ -49,7 +46,7 @@ public class FlexTest implements TestMethod<Page<SysUser>, Object> {
                     .select(SysUserTableDef.SYS_USER.DEFAULT_COLUMNS)
                     .from(SysUserTableDef.SYS_USER)
                     .and(SysUserTableDef.SYS_USER.ID.eq(id))
-                    );
+            );
         }
 //        TableInfo tableInfo = TableInfoFactory.ofEntityClass(SysUser.class);
 //        return QueryWrapper.create()
