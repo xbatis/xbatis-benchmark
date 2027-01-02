@@ -20,7 +20,7 @@
     <parent>
         <groupId>cn.xbatis</groupId>
         <artifactId>xbatis-parent</artifactId>
-        <version>1.10.16</version>
+        <version>1.10.17</version>
     </parent>
 
     <artifactId>xbatis-benchmark</artifactId>
@@ -30,7 +30,7 @@
         <spring.version>5.3.39</spring.version>
         <lombok.version>1.18.48</lombok.version>
 
-        <xbatis.version>1.10.16</xbatis.version>
+        <xbatis.version>1.10.17</xbatis.version>
         <mybatis-plus.version>3.5.19</mybatis-plus.version>
         <mybatis-flex.version>1.11.8</mybatis-flex.version>
 

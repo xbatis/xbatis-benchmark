@@ -18,7 +18,7 @@ import org.openjdk.jmh.annotations.*;
 
 import java.util.concurrent.TimeUnit;
 
-@BenchmarkMode({Mode.Throughput})
+@BenchmarkMode({Mode.AverageTime})
 @State(Scope.Benchmark)
 @Threads(3)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
